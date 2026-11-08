@@ -1,0 +1,26 @@
+# .outcomeops.yaml - OutcomeOps AI Assist repository configuration
+#
+# consumer-app is the CONSUMER repo in the cross-repo symbol-resolution test pair
+# (producer = shared-lib). app/ imports shared_lib.math_utils + shared_lib.string_utils
+# and calls their functions across the repo boundary.
+
+version: "1.0"
+
+code_generation:
+  backend: "python"
+
+project_context: |
+  consumer-app is a tiny Python app used to exercise OutcomeOps cross-repo
+  (ADR-055 section 3) symbol resolution. It imports shared_lib.math_utils and
+  shared_lib.string_utils from the shared-lib producer repo and calls add,
+  multiply, and shout across the repo boundary.
+
+testing:
+  framework: "pytest"
+  test_directory: "tests"
+  min_coverage: 0
+
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["python"]
