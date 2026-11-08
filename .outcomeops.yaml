@@ -8,6 +8,9 @@ version: "1.0"
 
 code_generation:
   backend: "python"
+  # This repo's package sits at the root (app/), not under lambda/ or src/, so
+  # declare it as the source root for code-unit discovery.
+  source_roots: ["app"]
 
 project_context: |
   consumer-app is a tiny Python app used to exercise OutcomeOps cross-repo
