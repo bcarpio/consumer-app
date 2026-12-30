@@ -8,5 +8,9 @@ symbol-resolution test pair. Its producer is `shared-lib`.
 - `app/main.py` -> `shared_lib.math_utils.add`, `.multiply`, `shared_lib.string_utils.shout`
 - `app/report.py` -> `shared_lib.math_utils.add`
 
-Breaking any of those producer symbols should (once cross-repo resolution is
-built) flag this repo as a downstream consumer.
+Breaking any of those producer symbols flags this repo as a downstream
+consumer.
+
+## About
+
+This is a synthetic test fixture for [OutcomeOps](https://github.com/bcarpio/outcome-ops-ai-assist), used to test cross-repo symbol resolution. It pairs with [`shared-lib`](https://github.com/bcarpio/shared-lib). Licensed under the [Apache License 2.0](LICENSE).
